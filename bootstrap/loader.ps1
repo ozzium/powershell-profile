@@ -136,3 +136,58 @@ function global:profile-menu {
 Write-Host "✔ Raven Core Loaded" -ForegroundColor Green
 
 Import-Module PowerShellProfileBackupper
+
+# below are new customizations 11/9/2026
+# Import necessary modules
+Import-Module PSReadLine
+Import-Module PSFzf
+
+# fzf key bindings
+Set-PSReadLineKeyHandler -Chord 'Ctrl+t' -ScriptBlock {
+    Search-Files
+}
+
+Set-PSReadLineKeyHandler -Chord 'Ctrl+r' -ScriptBlock {
+    $selectedCommand = Get-History | Sort-Object -Property Id -Descending | ForEach-Object { "$($_.Id)  $($_.CommandLine)" } |
+                        fzf --height=40% --reverse --prompt "History> " |
+                        ForEach-Object { ($_ -split '\s{2,}', 2)[1] }
+
+    if ($selectedCommand) {
+        [Microsoft.PowerShell.PSConsoleReadLine]::Insert($selectedCommand)
+    }
+}
+
+function Search-Files {
+    fd --type file --hidden --exclude .git | fzf --prompt "Files> " --preview "bat --style=numbers --color=always --line-range :500 {}"
+}
+
+# bat theme
+$env:BAT_THEME = "tokyonight_night"
+
+# zoxide integration
+Invoke-Expression (& { (zoxide init powershell | Out-String) })
+
+#Remove-Item Alias:cd
+function cd {
+    param (
+        [string]$path
+    )
+    if ($path -eq "repo") {
+        Set-Location "$HOME\Documents\GitHub\Repositories"
+    } elseif ($path -eq "github") {
+        Set-Location "$HOME\Documents\GitHub\Repositories\github"
+    } else {
+        z $path
+    }
+}
+
+# eza (better ls/dir)
+#Remove-Item Alias:ls
+function ls {
+    eza --color=always --long --git --all --icons=always --no-time
+}
+
+#Remove-Item Alias:dir
+function dir {
+    eza --color=always --long --git --all --icons=always --no-time
+}

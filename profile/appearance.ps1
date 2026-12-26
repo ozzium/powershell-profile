@@ -1,4 +1,4 @@
-# ===============================
+﻿# ===============================
 # Raven Appearance
 # PSReadLine + Oh-My-Posh theme
 # ===============================
@@ -230,9 +230,27 @@ function global:Apply-RavenTheme {
     Save-RavenSettings -Theme $ThemeId
 }
 
-$ompInit = oh-my-posh init pwsh --config $themeFile
+$savedOmpEnv = @{}
+foreach ($v in @('MSYSTEM', 'OSTYPE', 'POSH_SHELL', 'POSH_SHELL_VERSION', 'SHELL')) {
+    $item = Get-Item "Env:$v" -ErrorAction SilentlyContinue
+    if ($null -ne $item) {
+        $savedOmpEnv[$v] = $item.Value
+        Remove-Item "Env:$v" -ErrorAction SilentlyContinue
+    }
+}
 
-Invoke-Expression $ompInit
+try {
+    $ompInit = (oh-my-posh init pwsh --config $themeFile | Out-String)
+    $ompInit = $ompInit -replace "(?<=& ')/([a-zA-Z])/", '$1:/'
+    if ($ompInit) {
+        Invoke-Expression $ompInit
+    }
+}
+finally {
+    foreach ($kv in $savedOmpEnv.GetEnumerator()) {
+        Set-Item "Env:$($kv.Key)" -Value $kv.Value
+    }
+}
 
 if (Get-Command prompt -ErrorAction SilentlyContinue) {
     $localPrompt = Get-Command prompt

@@ -1,0 +1,9 @@
+﻿# macOS metadata / AppleDouble files
+.DS_Store
+._*
+
+# Backup files
+*.bak
+
+# Prevent accidentally nesting another clone
+/powershell-profile/

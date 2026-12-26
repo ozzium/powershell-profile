@@ -61,7 +61,7 @@
   },
   {
     "Name": "PSTalk",
-    "Enabled": true,
+    "Enabled": false,
     "InstallIfMissing": false
   },
   {
@@ -121,7 +121,7 @@
   },
   {
     "Name": "NerdFonts",
-    "Enabled": false,
+    "Enabled": true,
     "InstallIfMissing": false
   },
   {
@@ -141,7 +141,7 @@
   },
   {
     "Name": "Admin",
-    "Enabled": true,
+    "Enabled": false,
     "InstallIfMissing": false
   },
   {
@@ -201,6 +201,46 @@
   },
   {
     "Name": "Microsoft.PowerShell.PSResourceGet",
+    "Enabled": true,
+    "InstallIfMissing": true
+  },
+  {
+    "Name": "GitHubCli",
+    "Enabled": true,
+    "InstallIfMissing": true
+  },
+  {
+    "Name": "CopyGitHubRepo",
+    "Enabled": false,
+    "InstallIfMissing": true
+  },
+  {
+    "Name": "Fonts",
+    "Enabled": true,
+    "InstallIfMissing": false
+  },
+  {
+    "Name": "Posh",
+    "Enabled": false,
+    "InstallIfMissing": true
+  },
+  {
+    "Name": "Posh-SSH",
+    "Enabled": true,
+    "InstallIfMissing": true
+  },
+  {
+    "Name": "PoshFunctions",
+    "Enabled": true,
+    "InstallIfMissing": true
+  },
+  {
+    "Name": "PSDiagnostics",
+    "Enabled": false,
+    "InstallIfMissing": false
+  },
+  {
+    "Name": "ColoredText",
     "Enabled": true,
     "InstallIfMissing": true
   }
