@@ -171,17 +171,24 @@ $env:BAT_THEME = "tokyonight_night"
 
 # zoxide is initialized in profile\init.ps1
 
-#Remove-Item Alias:cd
-function cd {
-    param (
-        [string]$path
-    )
-    if ($path -eq "repo") {
+# cd: "repo" and "github" shortcuts, then normal paths, then zoxide matches
+Remove-Item Alias:cd -Force -ErrorAction SilentlyContinue
+function global:cd {
+    if ($args.Count -eq 1 -and $args[0] -eq "repo") {
         Set-Location "$HOME\Documents\GitHub\Repositories"
-    } elseif ($path -eq "github") {
-        Set-Location "$HOME\Documents\GitHub\Repositories\github"
+    } elseif ($args.Count -eq 1 -and $args[0] -eq "github") {
+        Set-Location "$HOME\Documents\GitHub"
+    } elseif ($args.Count -gt 0 -and $args[0] -like '-?*') {
+        # Named parameters such as -LiteralPath
+        Set-Location @args
+    } elseif ($args.Count -eq 1 -and $args[0] -match '[*?]') {
+        Set-Location $args[0]
+    } elseif (Get-Command z -ErrorAction SilentlyContinue) {
+        z @args
+    } elseif ($args.Count -eq 0) {
+        Set-Location ~
     } else {
-        z $path
+        Set-Location @args
     }
 }
 
