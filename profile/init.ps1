@@ -136,15 +136,6 @@ Set-Alias -Name ep -Value Edit-Profile -Scope Global -ErrorAction SilentlyContin
 # Terminal-Icons is not loaded at startup (~1.7 s); ls/dir use eza instead.
 # Run "Import-Module Terminal-Icons" for icons in Get-ChildItem output.
 
-# Optional zoxide
-Add-RavenInitTiming "zoxide" {
-    if (-not $global:RavenFastMode) {
-        if (Get-Command zoxide -ErrorAction SilentlyContinue) {
-            Invoke-Expression (& { zoxide init --cmd z powershell | Out-String })
-        }
-    }
-}
-
 # Optional external function folder
 Add-RavenInitTiming "External functions" {
     $repoRoot = $null
@@ -170,11 +161,26 @@ Add-RavenInitTiming "External functions" {
     }
 }
 
-# Apply saved Raven theme last
+# Apply saved Raven theme
 Add-RavenInitTiming "Apply theme" {
     if (-not $global:RavenFastMode) {
         if (Get-Command Apply-RavenTheme -ErrorAction SilentlyContinue) {
             Apply-RavenTheme -ThemeId $global:RavenTheme -Quiet | Out-Null
+        }
+    }
+}
+
+# Optional zoxide. Must come after the theme: it wraps the prompt to record
+# visited folders, and the theme replaces the prompt.
+Add-RavenInitTiming "zoxide" {
+    if (-not $global:RavenFastMode) {
+        if (Get-Command zoxide -ErrorAction SilentlyContinue) {
+            # On reload the theme has replaced the wrapped prompt, so hook it again.
+            if ("$function:prompt" -notmatch '__zoxide_hook') {
+                $global:__zoxide_hooked = 0
+            }
+
+            Invoke-Expression (& { zoxide init --cmd z powershell | Out-String })
         }
     }
 }
