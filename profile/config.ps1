@@ -1,7 +1,7 @@
 function Get-RavenPath {
     param([string]$Name)
 
-    $root = Join-Path $HOME "Documents/Raven"
+    $root = Join-Path $global:RavenRepoRoot "userdata"
 
     switch ($Name) {
         "Backups" { Join-Path $root "Backups" }
@@ -15,7 +15,7 @@ function Get-RavenPath {
 
 if (-not $global:PSProfileConfig) {
     $global:PSProfileConfig = [pscustomobject]@{
-        TimeFilePath   = "$HOME\.ps_profile_last_update"
+        TimeFilePath   = (Join-Path $global:RavenRepoRoot "userdata/last-update.txt")
         RepoRootRaw = 'https://raw.githubusercontent.com/ozzium/powershell-profile'
         UpdateInterval = 7          # days; -1 = always check, big number = rarely
         Editor         = $null      # will auto-detect if null
@@ -26,8 +26,8 @@ if (-not $global:PSProfileConfig) {
 # Raven Theme Persistence
 # ===============================
 
-# Cross-platform config location (user-local; NOT in git)
-$global:RavenConfigPath = Join-Path $HOME ".raven-profile.json"
+# In userdata, which Git ignores
+$global:RavenConfigPath = Join-Path $global:RavenRepoRoot "userdata/raven-profile.json"
 
 function Get-RavenConfig {
     if (-not (Test-Path $global:RavenConfigPath)) {
@@ -50,6 +50,7 @@ function Get-RavenConfig {
 
 function Save-RavenConfig([hashtable]$cfg) {
     try {
+        $null = Get-RavenDataRoot
         $cfg | ConvertTo-Json -Depth 6 | Set-Content -Path $global:RavenConfigPath -Encoding UTF8
         return $true
     } catch {

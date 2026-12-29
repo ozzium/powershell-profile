@@ -1,0 +1,189 @@
+[
+  {
+    "Name": "Notepad++",
+    "Shortcut": "npp",
+    "Editor": true,
+    "Command": "notepad++",
+    "WingetId": "Notepad++.Notepad++",
+    "Paths": [
+      "%ProgramFiles%\\Notepad++\\notepad++.exe",
+      "%ProgramFiles(x86)%\\Notepad++\\notepad++.exe"
+    ]
+  },
+  {
+    "Name": "Notepad4",
+    "Shortcut": "np4",
+    "Editor": true,
+    "Command": "Notepad4",
+    "WingetId": "zufuliu.notepad4",
+    "Paths": [
+      "C:\\mytools\\Notepad4_HD\\Notepad4.exe"
+    ]
+  },
+  {
+    "Name": "TedNPad",
+    "Shortcut": "ted",
+    "Editor": true,
+    "Command": "TedNPad",
+    "WingetId": null,
+    "Paths": [
+      "C:\\mytools\\TedNPad.exe"
+    ]
+  },
+  {
+    "Name": "Explorer++",
+    "Shortcut": "e++",
+    "Command": "Explorer++",
+    "WingetId": "derceg.Explorer++",
+    "Paths": [
+      "C:\\mytools\\Explorer++.exe"
+    ]
+  },
+  {
+    "Name": "Executor",
+    "Shortcut": "exec",
+    "Command": "Executor",
+    "WingetId": "MartinBresson.Executor",
+    "Paths": [
+      "C:\\mytools\\Executor64bit\\Executor.exe",
+      "%ProgramFiles%\\Executor\\Executor.exe"
+    ]
+  },
+  {
+    "Name": "Geek Uninstaller",
+    "Shortcut": "geek",
+    "Command": "geek",
+    "WingetId": "GeekUninstaller.GeekUninstaller",
+    "Paths": [
+      "C:\\mytools\\GeekUninstallerPortable\\App\\GeekUninstaller\\geek.exe"
+    ]
+  },
+  {
+    "Name": "Windows Path Editor",
+    "Shortcut": "pathedit",
+    "Command": "WindowsPathEditor",
+    "WingetId": "rix0rrr.WindowsPathEditor",
+    "Paths": [
+      "C:\\mytools\\windowspatheditor-1.7\\WindowsPathEditor.exe"
+    ]
+  },
+  {
+    "Name": "BlueLife Hosts Editor",
+    "Shortcut": "hosts",
+    "Command": "hEdit_x64",
+    "WingetId": "sordum.BlueLifeHostsEditor",
+    "Paths": [
+      "C:\\mytools\\HostsEditor_v1.6\\hEdit_x64.exe"
+    ]
+  },
+  {
+    "Name": "Reduce Memory",
+    "Shortcut": "mem",
+    "Command": "ReduceMemory_x64",
+    "WingetId": null,
+    "Paths": [
+      "C:\\mytools\\ReduceMemory\\ReduceMemory_x64.exe"
+    ]
+  },
+  {
+    "Name": "MWSnap",
+    "Shortcut": "snap",
+    "Command": "MWSnap",
+    "WingetId": null,
+    "Paths": [
+      "C:\\mytools\\MWSnap.exe"
+    ]
+  },
+  {
+    "Name": "Run-Command",
+    "Shortcut": "run",
+    "Command": "Run-Command_x64_p",
+    "WingetId": null,
+    "Paths": [
+      "C:\\mytools\\Run-Command_x64_p.exe"
+    ]
+  },
+  {
+    "Name": "AMP Font Viewer",
+    "Shortcut": "fontview",
+    "Command": "FontViewer",
+    "WingetId": null,
+    "Paths": [
+      "C:\\PortableApps\\AMPFontViewer\\App\\AMPFontViewer\\FontViewer.exe"
+    ]
+  },
+  {
+    "Name": "God Mode shortcut",
+    "Shortcut": "god",
+    "Command": null,
+    "WingetId": null,
+    "Paths": [
+      "C:\\mytools\\God Mode\\All Tasks.lnk"
+    ]
+  },
+  {
+    "Name": "Windows Tools shortcut",
+    "Shortcut": "wint",
+    "Command": null,
+    "WingetId": null,
+    "Paths": [
+      "C:\\mytools\\God Mode\\Windows Tools.lnk"
+    ]
+  },
+  {
+    "Name": "Oh My Posh",
+    "Shortcut": null,
+    "Command": "oh-my-posh",
+    "WingetId": "JanDeDobbeleer.OhMyPosh",
+    "Paths": []
+  },
+  {
+    "Name": "eza",
+    "Shortcut": null,
+    "Command": "eza",
+    "WingetId": "eza-community.eza",
+    "Paths": []
+  },
+  {
+    "Name": "zoxide",
+    "Shortcut": null,
+    "Command": "zoxide",
+    "WingetId": "ajeetdsouza.zoxide",
+    "Paths": []
+  },
+  {
+    "Name": "fzf",
+    "Shortcut": null,
+    "Command": "fzf",
+    "WingetId": "junegunn.fzf",
+    "Paths": []
+  },
+  {
+    "Name": "fd",
+    "Shortcut": null,
+    "Command": "fd",
+    "WingetId": "sharkdp.fd",
+    "Paths": []
+  },
+  {
+    "Name": "bat",
+    "Shortcut": null,
+    "Command": "bat",
+    "WingetId": "sharkdp.bat",
+    "Paths": []
+  },
+  {
+    "Name": "broot",
+    "Shortcut": null,
+    "Command": "broot",
+    "WingetId": "Dystroy.broot",
+    "Paths": []
+  },
+  {
+    "Name": "Git",
+    "Shortcut": null,
+    "Command": "git",
+    "WingetId": "Git.Git",
+    "Paths": []
+  }
+]

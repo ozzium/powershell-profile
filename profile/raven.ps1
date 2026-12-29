@@ -220,7 +220,7 @@ $env:OPENAI_API_KEY = Get-RavenOpenAIKey
 function Raven-Log {
     param([string]$Content)
 
-    $folder = Join-Path $HOME "Documents\raven-log"
+    $folder = Join-Path (Get-RavenDataRoot) "raven-log"
     if (-not (Test-Path $folder)) { New-Item -ItemType Directory -Path $folder | Out-Null }
 
     $file = Join-Path $folder ("log-{0}.txt" -f (Get-Date -Format "yyyyMMdd-HHmmss"))
@@ -230,11 +230,11 @@ function Raven-Log {
 function Raven-Remember {
     param([string]$Note)
 
-    $path = Join-Path $HOME "Documents\raven-memory.json"
+    $path = Join-Path (Get-RavenDataRoot) "raven-memory.json"
 
     # SAFE load
     try {
-        if (Test-Path $path -and (Get-Content $path -Raw).Trim()) {
+        if ((Test-Path $path) -and (Get-Content $path -Raw).Trim()) {
             $raw = Get-Content $path -Raw | ConvertFrom-Json
 
             # If it's an object (PSCustomObject / PSObject), convert to hashtable
@@ -287,7 +287,7 @@ if (-not $apiKey) {
     return
 }
 
-    $memoryPath = Join-Path $HOME "Documents\raven-memory.json"
+    $memoryPath = Join-Path (Get-RavenDataRoot) "raven-memory.json"
     $memoryContent = (Test-Path $memoryPath) ? (Get-Content $memoryPath -Raw) : "{}"
 
     $persona = @"
@@ -367,12 +367,12 @@ function Raven-Task {
         [int]$Id
     )
 
-    $path = Join-Path $HOME "Documents\raven-tasks.json"
+    $path = Join-Path (Get-RavenDataRoot) "raven-tasks.json"
 
     # SAFE LOAD
     try {
-        if (Test-Path $path -and (Get-Content $path -Raw).Trim()) {
-            $tasks = (Get-Content $path -Raw | ConvertFrom-Json)
+        if ((Test-Path $path) -and (Get-Content $path -Raw).Trim()) {
+            $tasks = @(Get-Content $path -Raw | ConvertFrom-Json)
         } else {
             $tasks = @()
         }
@@ -426,7 +426,7 @@ function Raven-Task {
             }
 
             $task.Done = $true
-            $task.DoneAt = (Get-Date)
+            $task | Add-Member -NotePropertyName DoneAt -NotePropertyValue (Get-Date) -Force
 
             $tasks | ConvertTo-Json -Depth 5 | Set-Content $path -Encoding UTF8
             Write-Host "🦇 Raven marks task #$Id complete." -ForegroundColor Green
@@ -569,7 +569,7 @@ function global:Show-RavenLegacyDashboard {
             "5" { Clear-Host; Raven-Banner; Raven-Task clear; Read-Host "`n..." }
             "6" {
                 Clear-Host; Raven-Banner
-                $m = Join-Path $HOME "Documents\raven-memory.json"
+                $m = Join-Path (Get-RavenDataRoot) "raven-memory.json"
                 if (Test-Path $m) { Get-Content $m | Write-Host }
                 else { Write-Host "No memory yet." }
                 Read-Host "`n..."

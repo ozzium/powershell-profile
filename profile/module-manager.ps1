@@ -88,7 +88,7 @@ function global:Import-RavenModules {
             if ($m.InstallIfMissing) {
                 try {
                     Write-Host "Installing missing module: $name" -ForegroundColor Yellow
-                    Install-Module -Name $name -Scope CurrentUser -Force -AllowClobber -ErrorAction Stop
+                    Install-RavenModules -Name $name
                 } catch {
                     Write-Warning "Could not install $name`: $($_.Exception.Message)"
                     continue
@@ -197,7 +197,8 @@ function global:Install-RavenModule {
     param([Parameter(Mandatory)][string]$Name)
 
     try {
-        Install-Module -Name $Name -Scope CurrentUser -Force -AllowClobber -ErrorAction Stop
+        Install-RavenModules -Name $Name
+        if (-not (Get-RavenGalleryModule -Name $Name)) { throw "Nothing was downloaded." }
         Write-Host "Installed: $Name" -ForegroundColor Green
 
         Import-Module $Name -Force -ErrorAction Stop
@@ -231,7 +232,20 @@ function global:Install-RavenModule {
 function global:Uninstall-RavenModule {
     param([Parameter(Mandatory)][string]$Name)
 
-    Uninstall-Module $Name -AllVersions -Force
+    $module = Get-RavenGalleryModule -Name $Name
+    if (-not $module) {
+        Write-Warning "$Name was not installed by Raven, so it was left alone."
+        return
+    }
+
+    try {
+        Remove-Module $Name -Force -ErrorAction SilentlyContinue
+        Remove-Item -LiteralPath (Split-Path $module.Path) -Recurse -Force -ErrorAction Stop
+    }
+    catch {
+        Write-Warning "$Name is in use. Close other PowerShell windows and try again."
+        return
+    }
     Remove-RavenModule $Name
     Write-Host "Uninstalled: $Name" -ForegroundColor Yellow
 }
@@ -363,8 +377,7 @@ Write-Host "7) Back"
 
     "6" {
         try {
-            Update-Module -Name $ModuleName -Force -ErrorAction Stop
-            Write-Host "Updated: $ModuleName" -ForegroundColor Green
+            Update-RavenModules -Name $ModuleName
         } catch {
             Write-Warning "Update failed: $($_.Exception.Message)"
         }

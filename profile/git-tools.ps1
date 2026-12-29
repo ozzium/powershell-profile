@@ -2,24 +2,6 @@
 # Raven Git & GitHub Tools
 # ==========================================
 
-function Get-RavenRepoRoot {
-    if (-not $env:RAVEN_PROFILE_ROOT) { return $null }
-
-    $root = (Resolve-Path $env:RAVEN_PROFILE_ROOT -ErrorAction SilentlyContinue)?.Path
-    if (-not $root) { return $null }
-
-    if (Test-Path (Join-Path $root ".git")) {
-        return $root
-    }
-
-    $parent = (Resolve-Path (Join-Path $root "..") -ErrorAction SilentlyContinue)?.Path
-    if ($parent -and (Test-Path (Join-Path $parent ".git"))) {
-        return $parent
-    }
-
-    return $null
-}
-
 function global:Invoke-RavenGit {
     param(
         [Parameter(Mandatory)]

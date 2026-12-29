@@ -2,17 +2,17 @@
   {
     "Name": "z",
     "Enabled": true,
-    "InstallIfMissing": false
+    "InstallIfMissing": true
   },
   {
     "Name": "Tree",
     "Enabled": true,
-    "InstallIfMissing": false
+    "InstallIfMissing": true
   },
   {
     "Name": "Terminal-Icons",
     "Enabled": true,
-    "InstallIfMissing": false
+    "InstallIfMissing": true
   },
   {
     "Name": "TM-ValidationUtility",
@@ -32,12 +32,12 @@
   {
     "Name": "syntax-highlighting",
     "Enabled": true,
-    "InstallIfMissing": false
+    "InstallIfMissing": true
   },
   {
     "Name": "Symlink",
-    "Enabled": true,
-    "InstallIfMissing": false
+    "Enabled": false,
+    "InstallIfMissing": true
   },
   {
     "Name": "ScrewCitySoftware.PwshProfile",
@@ -62,7 +62,7 @@
   {
     "Name": "PSTalk",
     "Enabled": false,
-    "InstallIfMissing": false
+    "InstallIfMissing": true
   },
   {
     "Name": "PSReadLine",
@@ -72,7 +72,7 @@
   {
     "Name": "PSTui",
     "Enabled": true,
-    "InstallIfMissing": false
+    "InstallIfMissing": true
   },
   {
     "Name": "PSProfileSwitcher",
@@ -87,17 +87,17 @@
   {
     "Name": "PSFzf",
     "Enabled": true,
-    "InstallIfMissing": false
+    "InstallIfMissing": true
   },
   {
     "Name": "psAsciiArt",
     "Enabled": true,
-    "InstallIfMissing": false
+    "InstallIfMissing": true
   },
   {
     "Name": "PowerShellRun",
     "Enabled": true,
-    "InstallIfMissing": false
+    "InstallIfMissing": true
   },
   {
     "Name": "PowerShellGet",
@@ -107,22 +107,22 @@
   {
     "Name": "Poshify",
     "Enabled": false,
-    "InstallIfMissing": false
+    "InstallIfMissing": true
   },
   {
     "Name": "posh-git",
     "Enabled": false,
-    "InstallIfMissing": false
+    "InstallIfMissing": true
   },
   {
     "Name": "OnePowerShellProfile",
     "Enabled": false,
-    "InstallIfMissing": false
+    "InstallIfMissing": true
   },
   {
     "Name": "NerdFonts",
     "Enabled": true,
-    "InstallIfMissing": false
+    "InstallIfMissing": true
   },
   {
     "Name": "ImagePlayground",
@@ -141,13 +141,13 @@
   },
   {
     "Name": "Admin",
-    "Enabled": false,
-    "InstallIfMissing": false
+    "Enabled": true,
+    "InstallIfMissing": true
   },
   {
     "Name": "alias-tips",
     "Enabled": true,
-    "InstallIfMissing": false
+    "InstallIfMissing": true
   },
   {
     "Name": "AsciiTreeScaffolder",
@@ -157,7 +157,7 @@
   {
     "Name": "ExtendedHistory",
     "Enabled": true,
-    "InstallIfMissing": false
+    "InstallIfMissing": true
   },
   {
     "Name": "fscps.ascii",
@@ -177,7 +177,7 @@
   {
     "Name": "powershell-yaml",
     "Enabled": true,
-    "InstallIfMissing": false
+    "InstallIfMissing": true
   },
   {
     "Name": "PowerShellProfileBackupper",
@@ -186,7 +186,7 @@
   },
   {
     "Name": "Microsoft.PowerToys.Configure",
-    "Enabled": true,
+    "Enabled": false,
     "InstallIfMissing": false
   },
   {
@@ -211,13 +211,13 @@
   },
   {
     "Name": "CopyGitHubRepo",
-    "Enabled": false,
+    "Enabled": true,
     "InstallIfMissing": true
   },
   {
     "Name": "Fonts",
     "Enabled": true,
-    "InstallIfMissing": false
+    "InstallIfMissing": true
   },
   {
     "Name": "Posh",
@@ -231,7 +231,7 @@
   },
   {
     "Name": "PoshFunctions",
-    "Enabled": true,
+    "Enabled": false,
     "InstallIfMissing": true
   },
   {
@@ -242,6 +242,31 @@
   {
     "Name": "ColoredText",
     "Enabled": true,
+    "InstallIfMissing": true
+  },
+  {
+    "Name": "UltraTree",
+    "Enabled": true,
+    "InstallIfMissing": true
+  },
+  {
+    "Name": "pwsh-neofetch",
+    "Enabled": true,
+    "InstallIfMissing": true
+  },
+  {
+    "Name": "CredentialManager",
+    "Enabled": false,
+    "InstallIfMissing": true
+  },
+  {
+    "Name": "GitAliases",
+    "Enabled": false,
+    "InstallIfMissing": true
+  },
+  {
+    "Name": "Microsoft.WinGet.Client",
+    "Enabled": false,
     "InstallIfMissing": true
   }
 ]

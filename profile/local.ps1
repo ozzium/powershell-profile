@@ -193,8 +193,8 @@ function New-PermanentAlias {
     # 2. Format the string to append permanently to the script file
     $LineToAppend = "`nSet-Alias -Name '$Name' -Value '$Value'"
 
-    # 3. Append to the physical profile document
-    $LineToAppend | Add-Content -Path $PROFILE
+    # 3. Append to my-aliases.ps1 in the repo, so it follows you to other computers
+    $LineToAppend | Add-Content -Path (Join-Path $global:RavenProfileRoot "my-aliases.ps1")
 
     Write-Host "Success! Alias '$Name' -> '$Value' is now active and permanently saved to your profile." -ForegroundColor Cyan
 }
@@ -203,40 +203,11 @@ function New-PermanentAlias {
 Set-Alias -Name npa -Value New-PermanentAlias
 Set-Alias -Name 'omp' -Value 'oh-my-posh'
 Set-Alias -Name 'gtft' -Value 'Get-FolderTree'
-Set-Alias npp "C:\Program Files\Notepad++\notepad++.exe"
-Set-Alias np4 "C:\mytools\Notepad4_HD\Notepad4.exe"
-Set-Alias e++ "C:\mytools\Explorer++.exe"
 Set-Alias e explorer.exe
-Set-Alias god "C:\mytools\God Mode\All Tasks.lnk"
-Set-Alias wint "C:\mytools\God Mode\Windows Tools.lnk"
-Set-Alias exec "C:\mytools\Executor64bit\Executor.exe"
-Set-Alias geek "C:\mytools\GeekUninstallerPortable\App\GeekUninstaller\geek.exe"
-Set-Alias pathedit "C:\mytools\windowspatheditor-1.7\WindowsPathEditor.exe"
-Set-Alias mem "C:\mytools\ReduceMemory\ReduceMemory_x64.exe"
-Set-Alias hosts "C:\mytools\HostsEditor_v1.6\hEdit_x64.exe"
-Set-Alias snap "C:\mytools\MWSnap.exe"
-Set-Alias run "C:\mytools\Run-Command_x64_p.exe"
-Set-Alias ted "C:\mytools\TedNPad.exe"
-Set-Alias fontview "C:\PortableApps\AMPFontViewer\App\AMPFontViewer\FontViewer.exe"
-Set-Alias -Name 'code' -Value "$home/AppData\Local\Programs\Microsoft VS Code\Code.exe"
 Set-Alias nft "New-FolderTree"
-Set-Alias bcu "C:\Program Files\BCUninstaller\BCUninstaller.exe"
 Set-Alias -Name pshelp -Value Invoke-PowerShellDiscovery
 
-# Set default editor
-# Must stay below the aliases above: each failed lookup costs 300-500 ms.
-$editorCandidate = @(
-    "npp"
-    "np4"
-    "code"
-    "nano"
-    "vim"
-    "ted"
-) | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue } | Select-Object -First 1
-
-if ($editorCandidate) {
-    $env:EDITOR = $editorCandidate
-}
+# App shortcuts and the default editor come from apps.json (see apps.ps1)
 
 function Switch-Profile {
     <#
@@ -248,7 +219,7 @@ function Switch-Profile {
     )
 
     # Define the directory where your alternative profiles live
-    $ProfileDir = Join-Path (Split-Path $PROFILE) "AlternativeProfiles"
+    $ProfileDir = Join-Path (Get-RavenDataRoot) "AlternativeProfiles"
     
     # Create the directory if it doesn't exist
     if (-not (Test-Path $ProfileDir)) {

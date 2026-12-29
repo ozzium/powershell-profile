@@ -338,24 +338,6 @@ function global:Profile-Backup {
     Read-Host "Press Enter to continue..."
 }
 
-function global:Get-RavenRepoRoot {
-    if (-not $env:RAVEN_PROFILE_ROOT) { return $null }
-
-    $root = (Resolve-Path $env:RAVEN_PROFILE_ROOT -ErrorAction SilentlyContinue)?.Path
-    if (-not $root) { return $null }
-
-    if (Test-Path (Join-Path $root ".git")) {
-        return $root
-    }
-
-    $parent = (Resolve-Path (Join-Path $root "..") -ErrorAction SilentlyContinue)?.Path
-    if ($parent -and (Test-Path (Join-Path $parent ".git"))) {
-        return $parent
-    }
-
-    return $null
-}
-
 function global:Get-RavenProfileRoot {
     $repo = Get-RavenRepoRoot
     if (-not $repo) { return $null }

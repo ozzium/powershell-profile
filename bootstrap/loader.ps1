@@ -29,11 +29,14 @@ if (-not (Test-Path $profileRoot)) {
 # Heavier menu/tool files are lazy-loaded by profile-menu.
 $coreFiles = @(
     "config.ps1"
+    "module-sync.ps1"
+    "apps.ps1"
     "appearance.ps1"
     "features.ps1"
     "dashboard.ps1"
     "raven.ps1"
     "local.ps1"
+    "my-aliases.ps1"
     "init.ps1"
 )
 
@@ -137,6 +140,12 @@ Write-Host "✔ Raven Core Loaded" -ForegroundColor Green
 
 Import-Module PowerShellProfileBackupper
 
+# Scripts downloaded by Install-RavenModules
+$scriptRoot = Join-Path $repoRoot "psscripts"
+if ($env:PATH -split [IO.Path]::PathSeparator -notcontains $scriptRoot) {
+    $env:PATH += [IO.Path]::PathSeparator + $scriptRoot
+}
+
 # below are new customizations 11/9/2026
 # Import necessary modules
 Import-Module PSReadLine
@@ -220,8 +229,48 @@ function global:Invoke-RavenEza {
     eza --color=always --long --git --all --icons=always --no-time @ezaArgs
 }
 
-Remove-Item Alias:ls -Force -ErrorAction SilentlyContinue
-function global:ls { Invoke-RavenEza @args }
+# Without eza, ls and dir keep working as usual.
+if (Find-RavenCommand eza) {
+    Remove-Item Alias:ls -Force -ErrorAction SilentlyContinue
+    function global:ls { Invoke-RavenEza @args }
 
-Remove-Item Alias:dir -Force -ErrorAction SilentlyContinue
-function global:dir { Invoke-RavenEza @args }
+    Remove-Item Alias:dir -Force -ErrorAction SilentlyContinue
+    function global:dir { Invoke-RavenEza @args }
+}
+
+# Chocolatey: Tab completion and refreshenv.
+# The module takes ~0.5 s to import, so it loads on first use.
+if ($env:ChocolateyInstall -and (Test-Path "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1")) {
+    function global:Import-RavenChocolatey {
+        Remove-Item Function:\refreshenv -Force -ErrorAction SilentlyContinue
+        Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1" -Global
+    }
+
+    # Importing the module replaces this completer with Chocolatey's own.
+    Register-ArgumentCompleter -Native -CommandName choco -ScriptBlock {
+        param($wordToComplete, $commandAst, $cursorPosition)
+        if (Get-Module chocolateyProfile) { return }
+        Import-RavenChocolatey
+        $line = $commandAst.Extent.StartScriptPosition.GetFullScript()
+        (TabExpansion2 -inputScript $line -cursorColumn $cursorPosition).CompletionMatches
+    }
+
+    function global:refreshenv {
+        Import-RavenChocolatey
+        Update-SessionEnvironment
+    }
+}
+
+# broot: br can change the current folder, plain broot can't
+if ($env:APPDATA -and (Test-Path "$env:APPDATA\dystroy\broot\config\launcher\powershell\br.ps1")) {
+    function global:br {
+        . "$env:APPDATA\dystroy\broot\config\launcher\powershell\br.ps1"
+        br @args
+    }
+}
+
+# Only in a terminal someone is using: offer missing apps, then check for module updates
+if (Test-RavenInteractive) {
+    Invoke-RavenAppCheck
+    Start-RavenUpdateCheck
+}

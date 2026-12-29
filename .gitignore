@@ -1,4 +1,4 @@
-﻿# macOS metadata / AppleDouble files
+# macOS metadata / AppleDouble files
 .DS_Store
 ._*
 
@@ -7,3 +7,18 @@
 
 # Prevent accidentally nesting another clone
 /powershell-profile/
+
+# Personal data and backups: this repo is public
+/userdata/
+/backups/
+
+# Downloaded from PSGallery by installer.ps1
+/psscripts/
+/psmodules/*
+
+# Modules that only live in this repo
+!/psmodules/AsciiTreeScaffolder/
+!/psmodules/PowerShellProfileBackupper/
+!/psmodules/Microsoft.PowerToys.Configure/
+!/psmodules/Functions/
+!/psmodules/Themes/

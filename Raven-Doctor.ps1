@@ -13,10 +13,7 @@ function Info($m){ Write-Host "ℹ $m" -ForegroundColor Cyan }
 
 # --- Resolve repo root ---
 if (-not $RepoRoot) {
-  # Prefer common clone location
-  $cand = Join-Path $HOME "Documents/GitHub/powershell-profile"
-  if (Test-Path $cand) { $RepoRoot = $cand }
-  else { $RepoRoot = $PSScriptRoot }
+  $RepoRoot = $PSScriptRoot
 }
 
 if (-not (Test-Path $RepoRoot)) { throw "RepoRoot not found: $RepoRoot" }
@@ -40,20 +37,12 @@ foreach ($req in @("config.ps1","menu.ps1","raven.ps1")) {
 Ok "ProfileRoot: $ProfileRoot"
 
 # --- Set env var for THIS session (cross-platform) ---
-$env:RAVEN_PROFILE_ROOT = $ProfileRoot
-Ok "Set session env: RAVEN_PROFILE_ROOT = $ProfileRoot"
+$env:RAVEN_PROFILE_ROOT = $RepoRoot
+Ok "Set session env: RAVEN_PROFILE_ROOT = $RepoRoot"
 
 # --- Install $PROFILE loader (cross-platform) ---
-$profileDir = Split-Path -Parent $PROFILE
-New-Item -ItemType Directory -Force -Path $profileDir | Out-Null
-
-$ProfileContent = @"
-# Raven Profile Bootstrap (Doctor v2)
-. `"$Bootstrap`"
-"@
-
-Set-Content -Path $PROFILE -Value $ProfileContent -Encoding UTF8
-Ok "Installed loader into: $PROFILE"
+# The installer backs up a profile that has other content.
+& (Join-Path $RepoRoot "installer.ps1") -SkipModules
 
 # --- Smoke test: load profile now ---
 . $PROFILE

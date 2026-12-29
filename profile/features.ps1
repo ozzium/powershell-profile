@@ -20,41 +20,11 @@ function Set-PSProfileDefault {
 
 # Default config values
 Set-PSProfileDefault -Name 'PromptMode'        -Value 'Normal'
-Set-PSProfileDefault -Name 'BackupRoot'        -Value (Join-Path $HOME 'Documents\PowerShell\Profile Backups')
+Set-PSProfileDefault -Name 'BackupRoot'        -Value (Join-Path $global:RavenRepoRoot 'userdata/profile-backups')
 Set-PSProfileDefault -Name 'AutoUpdateEnabled' -Value $true
-Set-PSProfileDefault -Name 'BookmarksPath'     -Value (Join-Path $HOME 'Documents\PowerShell\ProfileBookmarks.xml')
+Set-PSProfileDefault -Name 'BookmarksPath'     -Value (Join-Path $global:RavenRepoRoot 'userdata/ProfileBookmarks.xml')
 
-function Get-RavenRepoRoot {
-    # env points to ...\powershell-profile\profile
-    if (-not $env:RAVEN_PROFILE_ROOT) { return $null }
-
-    $profileRoot = (Resolve-Path $env:RAVEN_PROFILE_ROOT -ErrorAction SilentlyContinue)?.Path
-    if (-not $profileRoot) { return $null }
-
-    $repoRoot = (Resolve-Path (Join-Path $profileRoot "..") -ErrorAction SilentlyContinue)?.Path
-    if ($repoRoot -and (Test-Path (Join-Path $repoRoot ".git"))) { return $repoRoot }
-
-    return $null
-}
-
-# Helper: find profile root (same logic as loader, but safe)
-function Get-ProfileRoot {
-    $candidates = @(
-        "$HOME\Documents\GitHub\powershell-profile\profile",
-        "$HOME\powershell-profile\profile",
-        "$HOME\Documents\powershell-profile\profile",
-        "$HOME\Dev\powershell-profile\profile",
-        "$HOME\Source\powershell-profile\profile"
-    )
-
-    foreach ($c in $candidates) {
-        if ($c -and (Test-Path $c)) {
-            return $c
-        }
-    }
-
-    return $null
-}
+function Get-ProfileRoot { return $global:RavenProfileRoot }
 
 # =========================
 # A. Visual & Prompt Goodies
@@ -229,7 +199,7 @@ function Invoke-ProfileBackup {
 
     $backupRoot = $global:PSProfileConfig.BackupRoot
     if (-not $backupRoot) {
-        $backupRoot = Join-Path $HOME 'Documents\PowerShell\Profile Backups'
+        $backupRoot = Join-Path $global:RavenRepoRoot 'userdata/profile-backups'
         $global:PSProfileConfig.BackupRoot = $backupRoot
     }
 
@@ -397,7 +367,7 @@ function Save-ProfileBookmarks {
 
     $path = $global:PSProfileConfig.BookmarksPath
     if (-not $path) {
-        $path = Join-Path $HOME 'Documents\PowerShell\ProfileBookmarks.xml'
+        $path = Join-Path $global:RavenRepoRoot 'userdata/ProfileBookmarks.xml'
         $global:PSProfileConfig.BookmarksPath = $path
     }
 
