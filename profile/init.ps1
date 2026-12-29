@@ -133,14 +133,8 @@ function global:Edit-Profile {
 
 Set-Alias -Name ep -Value Edit-Profile -Scope Global -ErrorAction SilentlyContinue
 
-# Optional Terminal-Icons
-Add-RavenInitTiming "Terminal-Icons" {
-    if (-not $global:RavenFastMode) {
-        if (Get-Module -ListAvailable -Name Terminal-Icons) {
-            Import-Module Terminal-Icons -ErrorAction SilentlyContinue
-        }
-    }
-}
+# Terminal-Icons is not loaded at startup (~1.7 s); ls/dir use eza instead.
+# Run "Import-Module Terminal-Icons" for icons in Get-ChildItem output.
 
 # Optional zoxide
 Add-RavenInitTiming "zoxide" {

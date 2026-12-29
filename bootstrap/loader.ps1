@@ -140,7 +140,7 @@ Import-Module PowerShellProfileBackupper
 # below are new customizations 11/9/2026
 # Import necessary modules
 Import-Module PSReadLine
-Import-Module PSFzf
+# PSFzf (~0.6 s) auto-loads when one of its commands is used.
 
 # fzf key bindings
 Set-PSReadLineKeyHandler -Chord 'Ctrl+t' -ScriptBlock {
@@ -157,6 +157,11 @@ Set-PSReadLineKeyHandler -Chord 'Ctrl+r' -ScriptBlock {
     }
 }
 
+# Loads PSFzf on first use
+Set-PSReadLineKeyHandler -Chord 'Alt+c' -ScriptBlock {
+    Invoke-FzfPsReadlineHandlerSetLocation
+}
+
 function Search-Files {
     fd --type file --hidden --exclude .git | fzf --prompt "Files> " --preview "bat --style=numbers --color=always --line-range :500 {}"
 }
@@ -164,8 +169,7 @@ function Search-Files {
 # bat theme
 $env:BAT_THEME = "tokyonight_night"
 
-# zoxide integration
-Invoke-Expression (& { (zoxide init powershell | Out-String) })
+# zoxide is initialized in profile\init.ps1
 
 #Remove-Item Alias:cd
 function cd {
@@ -182,12 +186,35 @@ function cd {
 }
 
 # eza (better ls/dir)
-#Remove-Item Alias:ls
-function ls {
-    eza --color=always --long --git --all --icons=always --no-time
+# eza on Windows doesn't expand ~ or wildcards, so do that here.
+function global:Invoke-RavenEza {
+    $ezaArgs = [System.Collections.Generic.List[string]]::new()
+    $hasPath = $false
+
+    foreach ($arg in $args) {
+        $text = "$arg"
+
+        if ($text -like '-*') {
+            $ezaArgs.Add($text)
+            continue
+        }
+
+        $hasPath = $true
+        $text = $text -replace '^~(?=$|[\\/])', $HOME.Replace('$', '$$')
+        $found = if ($text -match '[*?]') { @(Resolve-Path -Path $text -Relative -ErrorAction SilentlyContinue) }
+
+        if ($found) { $found | ForEach-Object { $ezaArgs.Add($_) } }
+        else { $ezaArgs.Add($text) }
+    }
+
+    # Without a path, eza prints nothing when stdin is not a terminal.
+    if (-not $hasPath) { $ezaArgs.Add('.') }
+
+    eza --color=always --long --git --all --icons=always --no-time @ezaArgs
 }
 
-#Remove-Item Alias:dir
-function dir {
-    eza --color=always --long --git --all --icons=always --no-time
-}
+Remove-Item Alias:ls -Force -ErrorAction SilentlyContinue
+function global:ls { Invoke-RavenEza @args }
+
+Remove-Item Alias:dir -Force -ErrorAction SilentlyContinue
+function global:dir { Invoke-RavenEza @args }

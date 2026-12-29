@@ -21,19 +21,6 @@ function Test-CommandExists {
     [bool](Get-Command $Command -ErrorAction SilentlyContinue)
 }
 
-# Set default editor
-$editorCandidate = @(
-    "npp"
-    "np4"
-    "code"
-    "nano"
-    "vim"
-    "ted"
-) | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue } | Select-Object -First 1
-
-if ($editorCandidate) {
-    $env:EDITOR = $editorCandidate
-}
 
 
 # function New-CachedScript {
@@ -235,6 +222,21 @@ Set-Alias -Name 'code' -Value "$home/AppData\Local\Programs\Microsoft VS Code\Co
 Set-Alias nft "New-FolderTree"
 Set-Alias bcu "C:\Program Files\BCUninstaller\BCUninstaller.exe"
 Set-Alias -Name pshelp -Value Invoke-PowerShellDiscovery
+
+# Set default editor
+# Must stay below the aliases above: each failed lookup costs 300-500 ms.
+$editorCandidate = @(
+    "npp"
+    "np4"
+    "code"
+    "nano"
+    "vim"
+    "ted"
+) | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue } | Select-Object -First 1
+
+if ($editorCandidate) {
+    $env:EDITOR = $editorCandidate
+}
 
 function Switch-Profile {
     <#
